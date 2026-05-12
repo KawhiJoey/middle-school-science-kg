@@ -1,0 +1,739 @@
+{
+  "doc-eaaa1c794300f32800837d471c8f5707": {
+    "status": "processed",
+    "chunks_count": 23,
+    "chunks_list": [
+      "chunk-1b9769b7370245c1f5c5a4a3c7c8fb59",
+      "chunk-ba25f084ba560860c441e9262479f6a8",
+      "chunk-aacedb4a4b26dfa7b910911113820e2d",
+      "chunk-5d0433effbf66972d2fdaf30561aac7f",
+      "chunk-4e8547bbf798f9c1ce21b4765c4ed1a5",
+      "chunk-31c23d8bd623006d7ddcbbdf30bbb865",
+      "chunk-8513dbf229f6880794d95f80927188e5",
+      "chunk-769083b33f4d94b9cec517f26dfb7ebd",
+      "chunk-717cd89165562b6231fac6bca6dc8f37",
+      "chunk-0e1e9d10f6d7e971c25b4aaffde5343f",
+      "chunk-0728f97bf71a335ec4d44d82784597fc",
+      "chunk-9f0ec0fcb9658e7efd4c71eb67fb1f1e",
+      "chunk-9268e341ffc201687dcb676f64ee38db",
+      "chunk-e4cb7e8093bac4994c4dd33fcff12e3a",
+      "chunk-5388108f97dc917d673881c77c688a88",
+      "chunk-48239032dbfc1846fb69292ba6b52dc9",
+      "chunk-5ef06574da9e6acf5d465afcf8eeaa64",
+      "chunk-32e2e527c71080a48d03bdb5a9681cf7",
+      "chunk-b779c29ffd54cdddc91214dcc1d5bfac",
+      "chunk-66ced784f2f191db1d562188611bea2e",
+      "chunk-b5283697c9cb19cb5bca0b4fbdc25273",
+      "chunk-9e6cbb532e7b93b831bc699797b20644",
+      "chunk-fcf6b183ee5b1d9a0eedfb309e4fdb4b"
+    ],
+    "content_summary": "冃录 \n第四章光现象\t\n第1节\t光的直线传播\t\n第2节光的反射\t\n第3节平面镜成像\t\n第4节光的折射\t\n第5节光的色散\t\n第五章透镜及其应用\n第1节透镜\n第2节生活中的透镜\t\n第3节\t凸透镜成像的规律\n第4节眼睛和眼镜\t\n第5节显微镜和望远镜\t\n第六章质量与密度\n第1节质量\t\n第2节密度\t\n第3节测量物质的密度\n第4节密度与社会生活\t\n\n\n这些现象不仅有趣，而且都包含一定的科学道理。随着学习的深入，我们 会逐渐弄清其中的奥秘。\n物理学不仅有趣而且非常有用。例如，我们的生活越来越离不开“电”， 从...",
+    "content_length": 29863,
+    "created_at": "2026-03-29T03:14:19.567650+00:00",
+    "updated_at": "2026-03-29T03:20:35.770099+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260329_111419_29270208",
+    "metadata": {
+      "processing_start_time": 1774754059,
+      "processing_end_time": 1774754435
+    }
+  },
+  "dup-3fce268a0866c19baf8ac20eea1f3778": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-eaaa1c794300f32800837d471c8f5707",
+    "content_length": 29863,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-03-29T07:51:26.125720+00:00",
+    "updated_at": "2026-03-29T07:51:26.125720+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260329_155126_6eeb64e8",
+    "error_msg": "Content already exists. Original doc_id: doc-eaaa1c794300f32800837d471c8f5707, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-eaaa1c794300f32800837d471c8f5707",
+      "original_track_id": "insert_20260329_111419_29270208"
+    }
+  },
+  "doc-ad72cb3d72f72d54e25d408850572e97": {
+    "status": "processed",
+    "chunks_count": 21,
+    "chunks_list": [
+      "chunk-a05ba0b2deab5b8b3bc1c75905e0ea78",
+      "chunk-4b5ede1bbf6c70b5f949b25f9251a39e",
+      "chunk-e7285810cb1cf4bd6d2ea756ccda92f5",
+      "chunk-7acebee2b98dc335a742e281838b70c2",
+      "chunk-822a41a3cb1588a2b0aa3d8c2718f504",
+      "chunk-8ac5b93a44046cd956dade109a3b4d47",
+      "chunk-a02dc487579a1a2552dbc391e61af447",
+      "chunk-2a32e2bce75e77f73046374b2b8769c3",
+      "chunk-5867ae81c4f738fae85d96007a11f82c",
+      "chunk-f185bed35155d78214468e64b71f469a",
+      "chunk-a8f2b8c40e57e959708ed12a9c554fa9",
+      "chunk-fc88567f82965f89ec70e47cc6e944c4",
+      "chunk-37510ec6a69c40415e40ec2914d29b9c",
+      "chunk-6c2a19da8295fc95771e1d008da26127",
+      "chunk-4190bd91be7d441a8eb08f71e31b6db9",
+      "chunk-676a9733a69263ae57c64c80833ef9f8",
+      "chunk-3c599919781dd369528d679fc2f66ea3",
+      "chunk-8499964246c3b3763bdad5c86c2c086a",
+      "chunk-abe5aaf483f3a2c9386038c82767d0ff",
+      "chunk-eac40b1bcb289aaf72fc35a6b8f8e599",
+      "chunk-83cf91d3c601b051ed3f5f69c65d48d3"
+    ],
+    "content_summary": "目录\n第七章 力\n•第1节 力\n•第2节 弹力\n•第3节 重力\n第八章 运动和力\n•第1节 牛顿第一定律\n•第2节 二力平衡\n•第3节 摩擦力\n第九章 压强\n•第1节 压强\n•第2节 液体的压强\n•第3节 大气压强\n•第4节 流体压强与流速的关系\n第十章 浮力\n•第1节 浮力\n•第2节 阿基米德原理\n•第3节 物体的浮沉条件及应用\n第十一章 功和机械能\n•第1节 功\n•第2节 功率\n•第3节 动能和势能\n•第4节 机械能及其转化\n第十二章 简单机械\n•第1节 杠杆\n•第2节 滑轮\n•第3节 机械...",
+    "content_length": 26880,
+    "created_at": "2026-03-29T07:51:28.143995+00:00",
+    "updated_at": "2026-03-29T07:58:10.170549+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260329_155128_fc1a838c",
+    "metadata": {
+      "processing_start_time": 1774770688,
+      "processing_end_time": 1774771090
+    }
+  },
+  "dup-6b7ab2f62548748b0bb37db8d6f28111": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-eaaa1c794300f32800837d471c8f5707",
+    "content_length": 29863,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-03-29T08:06:40.905638+00:00",
+    "updated_at": "2026-03-29T08:06:40.905638+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260329_160640_219ebf71",
+    "error_msg": "Content already exists. Original doc_id: doc-eaaa1c794300f32800837d471c8f5707, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-eaaa1c794300f32800837d471c8f5707",
+      "original_track_id": "insert_20260329_111419_29270208"
+    }
+  },
+  "dup-3061ded50846a8d0b18b4e22370e682b": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-ad72cb3d72f72d54e25d408850572e97",
+    "content_length": 26880,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-03-29T08:06:42.940868+00:00",
+    "updated_at": "2026-03-29T08:06:42.940868+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260329_160642_740d0a06",
+    "error_msg": "Content already exists. Original doc_id: doc-ad72cb3d72f72d54e25d408850572e97, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-ad72cb3d72f72d54e25d408850572e97",
+      "original_track_id": "insert_20260329_155128_fc1a838c"
+    }
+  },
+  "doc-2787eb788cd0450b3591f5a7a64f54dc": {
+    "status": "processed",
+    "chunks_count": 26,
+    "chunks_list": [
+      "chunk-91a38f832a7cbf5228f02efc07ab433c",
+      "chunk-e0365de03534b57ef0b20423aa1db932",
+      "chunk-0ee4b04d1562d7cee538975815de60c2",
+      "chunk-e41edf1758d44085230d03c3aefd1d31",
+      "chunk-1d3d23abfe977af266fe0291e4695f82",
+      "chunk-8ce067f7bd5b1b01cd7a4e22279ea609",
+      "chunk-94569aefc143b6fbb3cd9d351fc87b22",
+      "chunk-70261ec202337449de199533c8428926",
+      "chunk-1cd342da1ade41ef30323a0b22ef34ac",
+      "chunk-9c21252f34b4cc38cc94064713f39494",
+      "chunk-731cb91ed4e5b8595643ec2898ca8082",
+      "chunk-8a1419994b1c2003383200aa7624b024",
+      "chunk-f9d4db39da4294509ab75ed8c0ffd764",
+      "chunk-3be539e24e0937ef5a71051164bb9bf3",
+      "chunk-d2389cc6c62bcee5db5bffaa3722cec2",
+      "chunk-c86885530fcbf73263e4960c0b66abae",
+      "chunk-661f816e668df38c200e9de680ffbf24",
+      "chunk-2dda17e8fe94b83aec9db5b4e4fb737a",
+      "chunk-ab36b2b02597bb67abbb184d9ef650fc",
+      "chunk-c05da6e6e9c453467a41853099ef5d8e",
+      "chunk-c72d3186c90ac437928b78b3807e2ae2",
+      "chunk-480763a1e95f91fdf28080106b110a47",
+      "chunk-cffcd06c7733f10d1fc004fcb64b9c4f",
+      "chunk-edec60eea63799ed75334d0b4be7d9cb",
+      "chunk-887e99457f5d812d6e122c56ffcb552c",
+      "chunk-7e76f3450ba01d0943e8cfb041aa26f8"
+    ],
+    "content_summary": "第十三章 内能\n第1节 分子热运动\n第2节 内能\n第3节 比热容\n第十四章 内能的利用\n第1节 热机\n第2节 热机的效率\n第3节 能量的转化和守恒\n第十五章 电流和电路\n第1节 两种电荷\n第2节 电流和电路\n第3节 串联和并联\n第4节 电流的测量\n第5节 串、并联电路中电流的规律\n第十六章 电压 电阻\n第1节 电压\n第2节 串、并联电路中电压的规律\n第3节 电阻\n第4节 变阻器\n第十七章 欧姆定律\n第1节 电流与电压和电阻的关系\n第2节 欧姆定律\n第3节 电阻的测量\n*第4节 欧姆定律在串、并联...",
+    "content_length": 33654,
+    "created_at": "2026-03-29T08:06:44.955620+00:00",
+    "updated_at": "2026-03-29T08:15:18.113358+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260329_160644_3f074e9b",
+    "metadata": {
+      "processing_start_time": 1774771604,
+      "processing_end_time": 1774772118
+    }
+  },
+  "dup-013ca7677fd10cdcb60d0b78021c7faf": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-eaaa1c794300f32800837d471c8f5707",
+    "content_length": 29863,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-04-05T15:27:17.313889+00:00",
+    "updated_at": "2026-04-05T15:27:17.313889+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_232717_857979e3",
+    "error_msg": "Content already exists. Original doc_id: doc-eaaa1c794300f32800837d471c8f5707, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-eaaa1c794300f32800837d471c8f5707",
+      "original_track_id": "insert_20260329_111419_29270208"
+    }
+  },
+  "dup-c14e0401930773b836757c492a5571cc": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-ad72cb3d72f72d54e25d408850572e97",
+    "content_length": 26880,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-04-05T15:27:19.339851+00:00",
+    "updated_at": "2026-04-05T15:27:19.339851+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_232719_494af6c3",
+    "error_msg": "Content already exists. Original doc_id: doc-ad72cb3d72f72d54e25d408850572e97, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-ad72cb3d72f72d54e25d408850572e97",
+      "original_track_id": "insert_20260329_155128_fc1a838c"
+    }
+  },
+  "dup-84468a6fd04407f18da8d4c222f7782f": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-2787eb788cd0450b3591f5a7a64f54dc",
+    "content_length": 33654,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-04-05T15:27:21.361704+00:00",
+    "updated_at": "2026-04-05T15:27:21.361704+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_232721_a33055d5",
+    "error_msg": "Content already exists. Original doc_id: doc-2787eb788cd0450b3591f5a7a64f54dc, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-2787eb788cd0450b3591f5a7a64f54dc",
+      "original_track_id": "insert_20260329_160644_3f074e9b"
+    }
+  },
+  "doc-5da6b581cc9965c79a0b8e2678879b5b": {
+    "status": "processed",
+    "chunks_count": 43,
+    "chunks_list": [
+      "chunk-31102a36eeeccd64f47fc9c086abde2f",
+      "chunk-63d776fa6f1482abbc24d5d8fc2d1fbc",
+      "chunk-95515072c885380dadddc97c8df94e00",
+      "chunk-a76f71006c0ff9f7e3f421a78af0129b",
+      "chunk-6b080af321313639da51d87576ab411e",
+      "chunk-d278bf1529993f007dc0da6b29835d3c",
+      "chunk-51b6e68895edfd7973080ff07cea0152",
+      "chunk-c8d9f0f096b5ed15bd3a38e1bb0064bb",
+      "chunk-32bacdde44e3b20f0ac307d55a891a17",
+      "chunk-792e2850075c7dee69cf176c9c18ba2d",
+      "chunk-1cee2b27c265130c21025c3759f39388",
+      "chunk-4cd93025ab506eff6fa1404a5385931c",
+      "chunk-fb990fba1b79129c29f1425a1b1a4307",
+      "chunk-696745ac02d6bb392d6e762dc7d0c27d",
+      "chunk-0665426a96bd28f0b2170401e91037a2",
+      "chunk-55090398b4b6a65ba302b6dd3e576f8d",
+      "chunk-ec16ea7d582e2120ffe7b33dedcc1ee9",
+      "chunk-e7a8fabc4af78412acb459923fb5a2d3",
+      "chunk-f96455a6bba657e0fcd27de6acdbedb5",
+      "chunk-d5168710e40c6b33d3dbbfadd5900349",
+      "chunk-14278afb08d7ddaba3bb52c389e551e5",
+      "chunk-cd132851857a5e14d98827a9685ff362",
+      "chunk-c84b4e66040230bca7066dd8faeb401e",
+      "chunk-28c45cb5178c7932739895118f1cbb7a",
+      "chunk-5a387d3a59420273b5832a9b4d030577",
+      "chunk-d55399c88c682450f28e34d284a745fc",
+      "chunk-69625aeea086e010722951a7948f13c9",
+      "chunk-4882e15cffa2e61f7c04f8291e4137e1",
+      "chunk-425e7ce216a2820c7e38c89b306702a9",
+      "chunk-8280d00a7a53b8040c9d09a2ee24aba4",
+      "chunk-cdfef0d5e31fb3669ead66d1cb141c81",
+      "chunk-d76e1af6089dd7a260ec4fc8c664988d",
+      "chunk-428878a601337841c68b1488baa81f30",
+      "chunk-2fe57e9c32e24b1c44a4212b561c979f",
+      "chunk-d6e2452d7ad88f0bfea5ab140d77024c",
+      "chunk-405ccef49cafe6a238dec61d19661a5c",
+      "chunk-a0c27cfd72cf248e6203efb76bf8aa80",
+      "chunk-5b8ddfdb64195de7187a5502ea551864",
+      "chunk-ac2af4c6bda15260bf00e2870b31e77d",
+      "chunk-f043e6078d05785a62c16eead72c9120",
+      "chunk-18147cabb0a6e09fb31e56161f6f59d3",
+      "chunk-f39fa556fa6e7154c13c112eff288358",
+      "chunk-fe159832884dd315130b878095561c1a"
+    ],
+    "content_summary": "绪言\n化学使世界变得更加绚丽多彩\n第一单元 走进化学世界\n课题1 物质的变化和性质\n课题2 化学是一门以实验为基础的科学\n课题3 走进化学实验室\n第二单元 我们周围的空气\n课题1 空气\n课题2 氧气\n课题3 制取氧气\n实验活动1 氧气的实验室制取与性质\n第三单元 物质构成的奥秘\n课题1 分子和原子\n课题2 原子的结构\n课题2 原子的结构\n课题3 元素\n目录1\n第四单元 自然界的水\n课题1 爱护水资源\n课题2 水的净化\n课题3 水的组成\n课题4 化学式与化合价\n第五单元 化学方程式\n课题1 质量守...",
+    "content_length": 55608,
+    "created_at": "2026-04-05T15:27:23.385206+00:00",
+    "updated_at": "2026-04-05T15:37:15.181067+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_232723_071b0b50",
+    "metadata": {
+      "processing_start_time": 1775402843,
+      "processing_end_time": 1775403435
+    }
+  },
+  "doc-0123bbb3fd7711cec341596765d83a61": {
+    "status": "processed",
+    "chunks_count": 24,
+    "chunks_list": [
+      "chunk-a5375a2ebfa7227ce29fa03d536ed6ec",
+      "chunk-23a6bf295767abe9ee53182b476a094a",
+      "chunk-da98aa78a00e8822948cd3e4bc6ae38d",
+      "chunk-ec0b70571f951743889f18523a62f489",
+      "chunk-cb3df8dba9b5a7283ada76c00c8cb3b7",
+      "chunk-8ecab7d486bc2abecc1ee653e15580fa",
+      "chunk-a750759ab421044c713757683492dd7b",
+      "chunk-d1ef4d6409ccb5569e2b6267a1ef8228",
+      "chunk-b95c019034d2608236a7075f95be4f59",
+      "chunk-2d114a6195eeb88312f68de1c21d8a22",
+      "chunk-c0551af4b562d3e87552145bd567ea0d",
+      "chunk-8093a47138dff4277f793abad14a733a",
+      "chunk-1e25fcf1094d6fe0186bd3d4b1ea6fc9",
+      "chunk-3ad7a1ee272f979b1e18e66dd5aa97d6",
+      "chunk-2b787cdbce6c7e30eac0e9a76a123598",
+      "chunk-b53ba3350ce1bef95cac9eabaca6c2ad",
+      "chunk-64e5600de32c208669c8db582613044e",
+      "chunk-866bdb31f1067e60dd7ae8cf09cd40f3",
+      "chunk-4c9204757fc7600f09dbcf9f18843ba8",
+      "chunk-7a1ee962e50fedcbf51f2d96ff558694",
+      "chunk-6199aed5426b89ecde69dd35744f09e0",
+      "chunk-7fd571e4e708cb0d58cdc9db425f05db",
+      "chunk-65f97116629041a27a5dfd7619e7b6b9",
+      "chunk-d3623ea1a91a27c2f0431956c4e35d2c"
+    ],
+    "content_summary": "假如你乘坐宇宙飞船从太空中遥望地球，映 入你眼帘的将是一幅由蓝色、绿色和白色等编织 而成的美丽图案。蓝色是洁瀚的海洋，绿色是广 袤的森林和原野，白色是飘动在海洋和陆地上空 的云彩。这是一个充满生机的世界，包括我们人 类在内的各种各样的生物都在这里生活和繁衍。 地球表层生物和生物的生存环境构成了生物图， 它是所有生物共同的家园。相信你一定认识不少生物(organism)。 你能说出这些生物共同的特征吗?你又是怎样将两种不 同的生物区分开的?这都需要进行观察。法国著名的昆虫学家法布尔(J.H.Fab...",
+    "content_length": 31310,
+    "created_at": "2026-04-05T15:37:17.991178+00:00",
+    "updated_at": "2026-04-05T15:43:31.670916+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_233717_ec6773d2",
+    "metadata": {
+      "processing_start_time": 1775403438,
+      "processing_end_time": 1775403811
+    }
+  },
+  "doc-6708212d8cbb3d76f9b28561cc2ebde3": {
+    "status": "processed",
+    "chunks_count": 22,
+    "chunks_list": [
+      "chunk-b5e7b0ad5dd9b88fb77ccf7658c70400",
+      "chunk-0049634bab887544f3d34247f21e50c4",
+      "chunk-b91cf0828589672739fc74f703ad9684",
+      "chunk-e99a12e4ddaf97ab200badac2fd585ec",
+      "chunk-0a6be81224738b0b9391c200080f6b7d",
+      "chunk-dc0776b2526145ec7dd2929f1837f512",
+      "chunk-5187f59ada7f6af2d88c400241d81829",
+      "chunk-c2947a7d060ad6ae842aa87b595d61b5",
+      "chunk-47295d4e1e8112a32bac9f23747c1ffd",
+      "chunk-22626d3a33d1ff5b4abce49eaacd3740",
+      "chunk-94bd9a2d5c624371b4118644f8be43d6",
+      "chunk-434333671fa40ce0ae02b642597b98e7",
+      "chunk-3dac5c4f9fa8695085e71976f8785bb4",
+      "chunk-c740bf233be67cad91ec250ad6d18808",
+      "chunk-0cf22966ed6d12ca007eef0540762fe6",
+      "chunk-b9e34b237af4d49222745acd011359f1",
+      "chunk-4c291b1d014df08aca1540e1c0ddabbd",
+      "chunk-0d395ffc621b5bcc1b7d65324d8a219b",
+      "chunk-2e050974cb5ccc96e0796acc3c1156cf",
+      "chunk-f09d87d20e09917c5baa52b9764634bc",
+      "chunk-10842e32faae805054bd09222f46e482",
+      "chunk-e7e59dd0dd02fc0558c1c004e054933c"
+    ],
+    "content_summary": "人的生长发育和生理活动都依赖于生物圈的环 境和资源；人类的活动也影响和改变着生物圈。在 学习本单元时，我们既要了解人体的结构和生理， 也要关注人和生物圈的关系。\n19世纪时，进化论的建立者达尔文(Charles    R. Darwin,1809-1882),      在仔细比较了人和现代类人 猿的相似之处后，提出人类和类人猿的共同祖先是 一类古猿。从那时起，曾经流行于世的人是神创造 的观点，就受到了猛烈的冲击。\n现代类人猿和人类的共同祖先是森林古猿\n现代类人猿是人类的近亲，对它们的研究，为 ...",
+    "content_length": 28387,
+    "created_at": "2026-04-05T15:43:34.606756+00:00",
+    "updated_at": "2026-04-05T15:48:59.143931+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_234334_197edae7",
+    "metadata": {
+      "processing_start_time": 1775403814,
+      "processing_end_time": 1775404139
+    }
+  },
+  "doc-df0cd2a48b9b3182359b245a644b748e": {
+    "status": "processed",
+    "chunks_count": 8,
+    "chunks_list": [
+      "chunk-814d9e6e9138aaeb4f23330c4be51fff",
+      "chunk-b1e7515e6967c94256d8bfa3d4fc6575",
+      "chunk-33f5bb27436b05101f0fbaa08d4eb0d8",
+      "chunk-ccd244a3402f73e3136f55448d0f31b6",
+      "chunk-2b1be60f815553dbf13a01464f796433",
+      "chunk-822440967b249bcb7a37796682bf3a12",
+      "chunk-2c66edcbe207e047957313792aa1dcd3",
+      "chunk-303de230c34e034badd67d2a9ad54c6b"
+    ],
+    "content_summary": "1975 年8 月的一天，肝病专家陶其敏  从冰箱取出 一支疫苗请护士为她注射。 这支疫苗是她带领研究团队刚刚研制出 来的我国第一代乙肝疫苗。乙肝即乙型病毒性肝炎的简称，是由乙型肝炎病毒引起的传染病。疫苗研制出来后，由于 当时我国没有做动物试验的条件，为了让乙肝疫苗尽快应用，陶其敏毅然率先 接种了乙肝疫苗，获得了第一手的安全数据。她的研究开创了我国用疫苗预防 乙肝的先河。通过普及乙肝疫苗的接种，我国乙型肝炎病毒的感染率显著下降。\n常见的病毒性肝炎除了乙肝，还有甲型病毒性肝炎（简称甲肝）、 丙型病...",
+    "content_length": 10131,
+    "created_at": "2026-04-05T15:49:02.153996+00:00",
+    "updated_at": "2026-04-05T15:50:54.200349+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_234902_00092d22",
+    "metadata": {
+      "processing_start_time": 1775404142,
+      "processing_end_time": 1775404254
+    }
+  },
+  "doc-63cdd7a3340dd695c2dca7bd79b40530": {
+    "status": "processed",
+    "chunks_count": 14,
+    "chunks_list": [
+      "chunk-bf75ec4949ab69b5e8408d5bb4facf93",
+      "chunk-cec385e0d43c2af2776ef2ef96152064",
+      "chunk-35d2e4ed0b97249aef734b561305293a",
+      "chunk-50ac7962e7c4a8b594c94cbc581956d7",
+      "chunk-a01400a0f621e4ffe2cda61c6926eec6",
+      "chunk-b8754d4f6e62d1ff639eb75a22e10718",
+      "chunk-fc5fd991f30b924227ae7d8a046cf737",
+      "chunk-bf1f14a0570794b9ddb554c56015fa9a",
+      "chunk-b59f4c3906f8d4337cefd0316b270204",
+      "chunk-a5652a2701ec5d194db05952223f3978",
+      "chunk-39c36da19cfe0051ec83cd3343222551",
+      "chunk-650d60839ffe59eeb1cd8c08aa877c54",
+      "chunk-1f00ee4f4350f15891d9c3fb8dbfa738",
+      "chunk-7281fbaffca659cf2a1a1a0387cf84ca"
+    ],
+    "content_summary": "1963年9月，第一只人工繁育的大熊猫在 北京动物园出生。但是，直到20世纪末，在大 熊猫人工繁育的过程中，仍存在发情难、配种 受孕难和育幼成活难等问题、为解决这“三难”, 我国科研人员进行了不懈探索。例如，通过加 强营养等方式，促进大熊猫发情；采用人工授 精作为辅助手段提高受孕率；通过精心护理来提高幼崽成活率等。人工繁育的大熊猫，有的已经成功放归大自然。“三难”问题的解决，再加上保护栖息地等措施，使大  熊猫的数量显著增长。大熊猫受威胁程度等级从“濒危”降为“易危”。不过， 大熊猫仍然是国家一...",
+    "content_length": 17869,
+    "created_at": "2026-04-05T15:50:57.260480+00:00",
+    "updated_at": "2026-04-05T15:54:58.637848+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260405_235057_48c1db97",
+    "metadata": {
+      "processing_start_time": 1775404257,
+      "processing_end_time": 1775404498
+    }
+  },
+  "doc-46c2b52b2f0e28fd6ad8a12212a3a255": {
+    "status": "processed",
+    "chunks_count": 2,
+    "chunks_list": [
+      "chunk-46c2b52b2f0e28fd6ad8a12212a3a255",
+      "chunk-cfd40b226fec2d92f30fc091367b3c9b"
+    ],
+    "content_summary": "[1] 郑庆华，刘均，魏笔凡，等. 教育知识图谱：概念、方法与挑战[J]. 中国科学：信息科学, 2024, 54(1): 1-25.\r\n[2] ABU-SALIH B, AL-TAWIL M. Knowledge graphs in education: A comprehensive review of applications, challenges, and future directions[J]. IEEE Transactions on Learning Technologies,...",
+    "content_length": 3403,
+    "created_at": "2026-05-12T12:00:13.268231+00:00",
+    "updated_at": "2026-05-12T12:00:51.502028+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_200013_431da2e7",
+    "metadata": {
+      "processing_start_time": 1778587213,
+      "processing_end_time": 1778587251
+    }
+  },
+  "doc-8a1a4e98aabeeeb4a3f38cf6537e81b2": {
+    "status": "processed",
+    "chunks_count": 3,
+    "chunks_list": [
+      "chunk-288cc0a6b4112c1380adf760d4e7f0a4",
+      "chunk-1d7599b678e05beb1e6c7082682b8390",
+      "chunk-7a40d50090c057596f6f5d6dc04e0bc1"
+    ],
+    "content_summary": "1.2 国内外研究现状\r\n1.2.1 教育知识图谱构建方法\r\n知识图谱是一种结构化的知识表示模型，近些年在教育领域的研究热度明显上升。有综述从概念内涵、技术方法与典型应用三个维度进行了全面梳理，指出相关研究成果近年来快速增长，中国研究机构在其中发挥了重要推动作用[1]。\r\n关于教育知识图谱构建的关键技术，已有系统综述归纳出本体构建、知识抽取、知识表示、知识融合和知识推理等核心技术方向，深度学习方法的引入正在逐步改变传统构建范式[2]。与此同时，当前教育知识图谱仍面临数据模态单一、高质量数据集缺乏...",
+    "content_length": 3944,
+    "created_at": "2026-05-12T12:11:25.211823+00:00",
+    "updated_at": "2026-05-12T12:17:07.444702+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_201125_9b61d850",
+    "metadata": {
+      "processing_start_time": 1778588179,
+      "processing_end_time": 1778588227
+    }
+  },
+  "dup-db1e18d9d83da337d8ee6cc7b8881d41": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+    "content_length": 3944,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:11:54.268419+00:00",
+    "updated_at": "2026-05-12T12:11:54.268419+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_201154_3ac627c7",
+    "error_msg": "Content already exists. Original doc_id: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2, Status: DocStatus.PENDING",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+      "original_track_id": "insert_20260512_201125_9b61d850"
+    }
+  },
+  "dup-cacbbd35bce58c21db27588e0b345750": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+    "content_length": 3944,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:15:52.109055+00:00",
+    "updated_at": "2026-05-12T12:15:52.109055+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_201552_cd48181c",
+    "error_msg": "Content already exists. Original doc_id: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2, Status: DocStatus.PENDING",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+      "original_track_id": "insert_20260512_201125_9b61d850"
+    }
+  },
+  "dup-1d40a3325a9cc9fdcc5e3691914af3a3": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+    "content_length": 3944,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:16:19.567844+00:00",
+    "updated_at": "2026-05-12T12:16:19.567844+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_201619_6f510f86",
+    "error_msg": "Content already exists. Original doc_id: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2, Status: pending",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+      "original_track_id": "insert_20260512_201125_9b61d850"
+    }
+  },
+  "dup-7ccbe66635c21d9cee0fdbff6851c718": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-46c2b52b2f0e28fd6ad8a12212a3a255",
+    "content_length": 3403,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:32:03.236602+00:00",
+    "updated_at": "2026-05-12T12:32:03.236602+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_203203_3fcc2cba",
+    "error_msg": "Content already exists. Original doc_id: doc-46c2b52b2f0e28fd6ad8a12212a3a255, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-46c2b52b2f0e28fd6ad8a12212a3a255",
+      "original_track_id": "insert_20260512_200013_431da2e7"
+    }
+  },
+  "dup-1697c85440049ee2f6eca95296abf7a3": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+    "content_length": 3944,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:33:50.094682+00:00",
+    "updated_at": "2026-05-12T12:33:50.094682+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_203350_a68cae67",
+    "error_msg": "Content already exists. Original doc_id: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+      "original_track_id": "insert_20260512_201125_9b61d850"
+    }
+  },
+  "dup-2db10006062977eb75d36c83377b7ee3": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-46c2b52b2f0e28fd6ad8a12212a3a255",
+    "content_length": 3403,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:38:15.709735+00:00",
+    "updated_at": "2026-05-12T12:38:15.709735+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_203815_2192bbbf",
+    "error_msg": "Content already exists. Original doc_id: doc-46c2b52b2f0e28fd6ad8a12212a3a255, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-46c2b52b2f0e28fd6ad8a12212a3a255",
+      "original_track_id": "insert_20260512_200013_431da2e7"
+    }
+  },
+  "dup-b4b8d5d84aa595ee01922999f045c5a5": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+    "content_length": 3944,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:40:44.918583+00:00",
+    "updated_at": "2026-05-12T12:40:44.918583+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_204044_c3cfbc1e",
+    "error_msg": "Content already exists. Original doc_id: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+      "original_track_id": "insert_20260512_201125_9b61d850"
+    }
+  },
+  "dup-b3e63f15356885c7fe9bc2f4434c5cca": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+    "content_length": 3944,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T12:41:08.476777+00:00",
+    "updated_at": "2026-05-12T12:41:08.476777+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_204108_e184d5ba",
+    "error_msg": "Content already exists. Original doc_id: doc-8a1a4e98aabeeeb4a3f38cf6537e81b2, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-8a1a4e98aabeeeb4a3f38cf6537e81b2",
+      "original_track_id": "insert_20260512_201125_9b61d850"
+    }
+  },
+  "doc-859656478ce527a3d57927598f60b4f2": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-859656478ce527a3d57927598f60b4f2"
+    ],
+    "content_summary": "wjw like eating potato",
+    "content_length": 22,
+    "created_at": "2026-05-12T12:51:00.086615+00:00",
+    "updated_at": "2026-05-12T12:51:06.247931+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_205100_4c5ee12f",
+    "metadata": {
+      "processing_start_time": 1778590260,
+      "processing_end_time": 1778590266
+    }
+  },
+  "doc-f8aad957f0f588fb3f7e214d986a80e3": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-f8aad957f0f588fb3f7e214d986a80e3"
+    ],
+    "content_summary": "sk-a3f0d17442424ad99d941bd35553b4b0",
+    "content_length": 35,
+    "created_at": "2026-05-12T12:55:54.795979+00:00",
+    "updated_at": "2026-05-12T13:08:32.533560+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_205554_9d22b569",
+    "metadata": {
+      "processing_start_time": 1778591307,
+      "processing_end_time": 1778591312
+    }
+  },
+  "doc-b69cf1a09727fa11a38a5a51124684c1": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-b69cf1a09727fa11a38a5a51124684c1"
+    ],
+    "content_summary": "wjw like eating tomato",
+    "content_length": 22,
+    "created_at": "2026-05-12T13:08:27.365991+00:00",
+    "updated_at": "2026-05-12T13:08:33.475961+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_210827_27827baa",
+    "metadata": {
+      "processing_start_time": 1778591307,
+      "processing_end_time": 1778591313
+    }
+  },
+  "dup-73accd00c94ac2c171b4b76d9fe40b99": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-b69cf1a09727fa11a38a5a51124684c1",
+    "content_length": 22,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T13:09:27.829621+00:00",
+    "updated_at": "2026-05-12T13:09:27.829621+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_210927_098a4033",
+    "error_msg": "Content already exists. Original doc_id: doc-b69cf1a09727fa11a38a5a51124684c1, Status: DocStatus.PROCESSED",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-b69cf1a09727fa11a38a5a51124684c1",
+      "original_track_id": "insert_20260512_210827_27827baa"
+    }
+  },
+  "dup-df3bbbad8d471a6297772738069628ba": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-b69cf1a09727fa11a38a5a51124684c1",
+    "content_length": 22,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T13:17:25.441310+00:00",
+    "updated_at": "2026-05-12T13:17:25.441310+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_211725_d6cdf32e",
+    "error_msg": "Content already exists. Original doc_id: doc-b69cf1a09727fa11a38a5a51124684c1, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-b69cf1a09727fa11a38a5a51124684c1",
+      "original_track_id": "insert_20260512_210827_27827baa"
+    }
+  },
+  "dup-09069d107e1e4e2504fea01989171a4b": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-b69cf1a09727fa11a38a5a51124684c1",
+    "content_length": 22,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T13:17:42.481905+00:00",
+    "updated_at": "2026-05-12T13:17:42.481905+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_211742_2a7d6483",
+    "error_msg": "Content already exists. Original doc_id: doc-b69cf1a09727fa11a38a5a51124684c1, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-b69cf1a09727fa11a38a5a51124684c1",
+      "original_track_id": "insert_20260512_210827_27827baa"
+    }
+  },
+  "dup-b81b1b17ffd527cb76d348ccd5ecadd5": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-b69cf1a09727fa11a38a5a51124684c1",
+    "content_length": 22,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T13:19:39.681693+00:00",
+    "updated_at": "2026-05-12T13:19:39.681693+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_211939_410a192c",
+    "error_msg": "Content already exists. Original doc_id: doc-b69cf1a09727fa11a38a5a51124684c1, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-b69cf1a09727fa11a38a5a51124684c1",
+      "original_track_id": "insert_20260512_210827_27827baa"
+    }
+  },
+  "dup-8450bbf7bf6813aed18a9d0672fd90dd": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-b69cf1a09727fa11a38a5a51124684c1",
+    "content_length": 22,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T13:19:46.759086+00:00",
+    "updated_at": "2026-05-12T13:19:46.759086+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_211946_d4d4c635",
+    "error_msg": "Content already exists. Original doc_id: doc-b69cf1a09727fa11a38a5a51124684c1, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-b69cf1a09727fa11a38a5a51124684c1",
+      "original_track_id": "insert_20260512_210827_27827baa"
+    }
+  },
+  "dup-109a6a16046c77702d327d6ed7d1bd1b": {
+    "status": "failed",
+    "content_summary": "[DUPLICATE] Original document: doc-b69cf1a09727fa11a38a5a51124684c1",
+    "content_length": 22,
+    "chunks_count": 0,
+    "chunks_list": [],
+    "created_at": "2026-05-12T13:19:55.625404+00:00",
+    "updated_at": "2026-05-12T13:19:55.625404+00:00",
+    "file_path": "unknown_source",
+    "track_id": "insert_20260512_211955_c0cead31",
+    "error_msg": "Content already exists. Original doc_id: doc-b69cf1a09727fa11a38a5a51124684c1, Status: processed",
+    "metadata": {
+      "is_duplicate": true,
+      "original_doc_id": "doc-b69cf1a09727fa11a38a5a51124684c1",
+      "original_track_id": "insert_20260512_210827_27827baa"
+    }
+  }
+}
