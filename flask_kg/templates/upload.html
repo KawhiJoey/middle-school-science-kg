@@ -1,0 +1,1120 @@
+<!-- upload.html - 支持多文件上传版 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>上传文档 - 知识图谱构建</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            padding: 20px;
+        }
+
+        .upload-wrapper {
+            width: 100%;
+            max-width: 750px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .upload-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+        }
+
+        .upload-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .upload-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .upload-card h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .upload-card .subtitle {
+            text-align: center;
+            color: #8892a4;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* 文件拖拽区域 */
+        .drop-zone {
+            border: 3px dashed #dee2e6;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            margin-bottom: 20px;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.drag-over {
+            border-color: var(--gradient-start);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .drop-zone i {
+            font-size: 3rem;
+            color: var(--gradient-start);
+            margin-bottom: 15px;
+        }
+
+        .drop-zone .file-info {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* 文件列表 */
+        .file-list-container {
+            margin-bottom: 20px;
+        }
+
+        .file-list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 5px;
+        }
+
+        .file-count-badge {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-add-more {
+            background: none;
+            border: 2px dashed var(--gradient-start);
+            border-radius: 10px;
+            padding: 12px;
+            width: 100%;
+            color: var(--gradient-start);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add-more:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .file-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            animation: slideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .file-item .file-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .file-item .file-icon i {
+            font-size: 1.2rem;
+            color: var(--gradient-start);
+        }
+
+        .file-item .file-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-item .file-name {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-item .file-size {
+            font-size: 0.75rem;
+            color: #8892a4;
+        }
+
+        .file-item .btn-remove-file {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .file-item .btn-remove-file:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .file-item .file-order {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--gradient-start);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 模式选择 */
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .mode-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+        }
+
+        .mode-option:hover {
+            border-color: var(--gradient-start);
+        }
+
+        .mode-option.selected {
+            border-color: var(--gradient-start);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .mode-option .selected-check {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            color: var(--gradient-start);
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .mode-option.selected .selected-check {
+            display: block;
+        }
+
+        .mode-option i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .mode-option .mode-title {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.9rem;
+        }
+
+        .mode-option .mode-desc {
+            font-size: 0.75rem;
+            color: #8892a4;
+            margin-top: 4px;
+        }
+
+        /* 全新构建的额外提示 */
+        .new-mode-hint {
+            display: none;
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #856404;
+        }
+
+        .new-mode-hint.active {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .new-mode-hint i {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* 按钮区 */
+        .btn-upload {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-upload:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-upload:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-upload .btn-text-normal {
+            display: inline;
+        }
+
+        .btn-upload .btn-text-processing {
+            display: none;
+        }
+
+        .btn-upload.processing .btn-text-normal {
+            display: none;
+        }
+
+        .btn-upload.processing .btn-text-processing {
+            display: inline;
+        }
+
+        /* 状态区域 */
+        .status-box {
+            display: none;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .status-box.active {
+            display: block;
+        }
+
+        .status-box.processing {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+        }
+
+        .status-box.success {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+        }
+
+        .status-box.error {
+            background: #ffebee;
+            border: 1px solid #f44336;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .status-details-list {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .status-details-list .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+
+        .status-details-list .detail-item.success {
+            color: #2e7d32;
+        }
+
+        .status-details-list .detail-item.failed {
+            color: #c62828;
+        }
+
+        .status-details-list .detail-item.pending {
+            color: #6d6d6d;
+        }
+
+        /* 返回按钮区域 */
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links a.primary-link {
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        /* 返回按钮 - 悬浮版 */
+        .back-btn-fab {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gradient-start);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-btn-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            color: var(--gradient-end);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .upload-card {
+                padding: 25px 20px;
+            }
+            .mode-selector {
+                flex-direction: column;
+            }
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links a {
+                width: 100%;
+                justify-content: center;
+            }
+            .back-btn-fab {
+                top: 10px;
+                left: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* 滚动条美化 */
+        .file-items::-webkit-scrollbar {
+            width: 6px;
+        }
+        .file-items::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        .file-items::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 悬浮返回按钮 -->
+    <a href="/kg" class="back-btn-fab" title="返回对话">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <div class="upload-wrapper">
+        <div class="upload-card">
+            <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h2>知识图谱构建</h2>
+            <p class="subtitle">上传 TXT 文档，构建你的知识网络</p>
+
+            <!-- 用户信息 -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted">
+                    <i class="fas fa-user"></i> {{ username }}
+                </span>
+            </div>
+
+            <form id="uploadForm">
+                <!-- 文件拖拽区 -->
+                <div class="drop-zone" id="dropZone">
+                    <i class="fas fa-file-text"></i>
+                    <p class="mb-1 fw-bold" style="color: #4a5568;">
+                        点击选择或拖拽文件到此处
+                    </p>
+                    <p class="file-info">
+                        支持 .txt 文件，可多选，单文件最大 5MB
+                    </p>
+                    <input type="file" id="fileInput" accept=".txt" multiple style="display: none;">
+                </div>
+
+                <!-- 文件列表 -->
+                <div class="file-list-container" id="fileListContainer" style="display: none;">
+                    <div class="file-list-header">
+                        <span class="fw-bold" style="color: #4a5568;">
+                            <i class="fas fa-list me-2"></i>已选择文件
+                        </span>
+                        <span class="file-count-badge" id="fileCountBadge">0 个文件</span>
+                    </div>
+                    <div class="file-items" id="fileItems"></div>
+                    <button type="button" class="btn-add-more" id="btnAddMore" onclick="triggerFileInput()">
+                        <i class="fas fa-plus"></i>
+                        添加更多文件
+                    </button>
+                </div>
+
+                <!-- 全新构建警告 -->
+                <div class="new-mode-hint" id="newModeHint">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>全新构建模式将<strong>清空所有现有知识图谱数据</strong>，请确认已备份重要数据。</span>
+                </div>
+
+                <!-- 模式选择 -->
+                <div class="mode-selector">
+                    <div class="mode-option selected" data-mode="incremental" onclick="selectMode('incremental')">
+                        <i class="fas fa-check-circle selected-check"></i>
+                        <i class="fas fa-plus-circle" style="color: #4caf50;"></i>
+                        <div class="mode-title">增量更新</div>
+                        <div class="mode-desc">追加到现有图谱（支持多文件）</div>
+                    </div>
+                    <div class="mode-option" data-mode="new" onclick="selectMode('new')">
+                        <i class="fas fa-check-circle selected-check"></i>
+                        <i class="fas fa-sync-alt" style="color: #ff9800;"></i>
+                        <div class="mode-title">全新构建</div>
+                        <div class="mode-desc">清空后重新构建（支持多文件）</div>
+                    </div>
+                </div>
+
+                <!-- 上传按钮 -->
+                <button type="submit" class="btn-upload" id="uploadBtn" disabled>
+                    <span class="btn-text-normal">
+                        <i class="fas fa-upload me-2"></i>开始构建知识图谱
+                    </span>
+                    <span class="btn-text-processing">
+                        <i class="fas fa-spinner fa-spin me-2"></i>处理中...
+                    </span>
+                </button>
+            </form>
+
+            <!-- 状态显示 -->
+            <div class="status-box" id="statusBox">
+                <div id="statusIcon" class="mb-2"></div>
+                <div id="statusMessage" class="fw-bold mb-2"></div>
+                <div class="progress-bar" id="progressBar" style="display: none;">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                </div>
+                <div id="statusDetail" class="small text-muted"></div>
+                <div class="status-details-list" id="statusDetailsList"></div>
+            </div>
+
+            <!-- 导航链接 -->
+            <div class="nav-links">
+                <a href="/kg" class="primary-link">
+                    <i class="fas fa-comment-dots"></i>
+                    前往对话
+                </a>
+                <a href="/kg/visual">
+                    <i class="fas fa-project-diagram"></i>
+                    查看图谱可视化
+                </a>
+                <a href="/">
+                    <i class="fas fa-home"></i>
+                    返回首页
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 状态管理
+        let selectedFiles = [];
+        let selectedMode = 'incremental';
+        let pollingInterval = null;
+
+        // DOM 元素
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileListContainer = document.getElementById('fileListContainer');
+        const fileItems = document.getElementById('fileItems');
+        const fileCountBadge = document.getElementById('fileCountBadge');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const statusBox = document.getElementById('statusBox');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusMessage = document.getElementById('statusMessage');
+        const statusDetail = document.getElementById('statusDetail');
+        const statusDetailsList = document.getElementById('statusDetailsList');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const newModeHint = document.getElementById('newModeHint');
+
+        // ========== 文件处理 ==========
+
+        // 拖拽区域点击
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        // 拖拽事件
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const files = Array.from(e.dataTransfer.files);
+            handleFiles(files);
+        });
+
+        // 文件输入变化
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            handleFiles(files);
+            fileInput.value = ''; // 重置以便可以重新选择相同文件
+        });
+
+        function triggerFileInput() {
+            fileInput.click();
+        }
+
+        function handleFiles(files) {
+            const validFiles = files.filter(file => {
+                // 检查文件类型
+                if (!file.name.endsWith('.txt')) {
+                    showToast(`文件 "${file.name}" 不是 .txt 文件，已跳过`, 'warning');
+                    return false;
+                }
+                // 检查文件大小
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast(`文件 "${file.name}" 超过 5MB，已跳过`, 'warning');
+                    return false;
+                }
+                // 检查是否重复
+                const isDuplicate = selectedFiles.some(f =>
+                    f.name === file.name && f.size === file.size
+                );
+                if (isDuplicate) {
+                    showToast(`文件 "${file.name}" 已添加，已跳过`, 'info');
+                    return false;
+                }
+                return true;
+            });
+
+            if (validFiles.length > 0) {
+                selectedFiles = [...selectedFiles, ...validFiles];
+                renderFileList();
+                updateUploadButton();
+                showToast(`成功添加 ${validFiles.length} 个文件`, 'success');
+            }
+
+            // 如果有文件被过滤掉且没有有效文件，不显示错误
+            if (validFiles.length === 0 && files.length > 0) {
+                // 所有文件都被过滤了，不添加也不显示额外错误
+            }
+        }
+
+        function removeFile(index) {
+            const removedFile = selectedFiles[index];
+            selectedFiles = selectedFiles.filter((_, i) => i !== index);
+            renderFileList();
+            updateUploadButton();
+
+            if (selectedFiles.length === 0) {
+                fileListContainer.style.display = 'none';
+                dropZone.style.display = 'block';
+            }
+
+            showToast(`已移除 "${removedFile.name}"`, 'info');
+        }
+
+        function renderFileList() {
+            if (selectedFiles.length === 0) {
+                fileListContainer.style.display = 'none';
+                dropZone.style.display = 'block';
+                return;
+            }
+
+            fileListContainer.style.display = 'block';
+            dropZone.style.display = 'none';
+
+            fileCountBadge.textContent = `${selectedFiles.length} 个文件`;
+            fileItems.innerHTML = selectedFiles.map((file, index) => `
+                <div class="file-item">
+                    <span class="file-order">${index + 1}</span>
+                    <div class="file-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="file-details">
+                        <div class="file-name" title="${file.name}">${file.name}</div>
+                        <div class="file-size">${formatFileSize(file.size)}</div>
+                    </div>
+                    <button type="button" class="btn-remove-file" onclick="removeFile(${index})"
+                            title="移除文件">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // 计算总大小
+            const totalSize = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+            fileCountBadge.title = `总大小: ${formatFileSize(totalSize)}`;
+        }
+
+        function updateUploadButton() {
+            uploadBtn.disabled = selectedFiles.length === 0;
+            if (selectedFiles.length > 0) {
+                uploadBtn.innerHTML = `
+                    <span class="btn-text-normal">
+                        <i class="fas fa-upload me-2"></i>
+                        构建知识图谱 (${selectedFiles.length} 个文件)
+                    </span>
+                    <span class="btn-text-processing">
+                        <i class="fas fa-spinner fa-spin me-2"></i>处理中...
+                    </span>
+                `;
+            } else {
+                uploadBtn.innerHTML = `
+                    <span class="btn-text-normal">
+                        <i class="fas fa-upload me-2"></i>开始构建知识图谱
+                    </span>
+                    <span class="btn-text-processing">
+                        <i class="fas fa-spinner fa-spin me-2"></i>处理中...
+                    </span>
+                `;
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // ========== 模式选择 ==========
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            document.querySelectorAll('.mode-option').forEach(opt => {
+                opt.classList.toggle('selected', opt.dataset.mode === mode);
+            });
+
+            // 显示/隐藏全新构建警告
+            if (mode === 'new') {
+                newModeHint.classList.add('active');
+            } else {
+                newModeHint.classList.remove('active');
+            }
+        }
+
+        // ========== Toast 通知 ==========
+
+        function showToast(message, type = 'info') {
+            // 创建简单的 toast 通知
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                border-radius: 10px;
+                color: white;
+                font-size: 0.9rem;
+                z-index: 9999;
+                animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.5s forwards;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                max-width: 400px;
+            `;
+
+            const colors = {
+                success: '#4caf50',
+                warning: '#ff9800',
+                error: '#f44336',
+                info: '#2196f3'
+            };
+
+            toast.style.background = colors[type] || colors.info;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 3000);
+        }
+
+        // 添加动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ========== 表单提交 ==========
+
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (selectedFiles.length === 0) {
+                showToast('请至少选择一个文件', 'warning');
+                return;
+            }
+
+            // 全新构建确认
+            if (selectedMode === 'new') {
+                if (!confirm(
+                    `⚠️ 全新构建将清空所有现有知识图谱数据！\n\n` +
+                    `当前选择了 ${selectedFiles.length} 个文件，确定继续吗？\n\n` +
+                    `此操作不可撤销！`
+                )) {
+                    return;
+                }
+            }
+
+            // 禁用按钮
+            uploadBtn.disabled = true;
+            uploadBtn.classList.add('processing');
+
+            // 显示状态
+            showStatus('processing',
+                `正在准备上传 ${selectedFiles.length} 个文件...`,
+                '正在与服务器建立连接...'
+            );
+
+            // 逐个上传文件
+            let allTaskIds = [];
+            let successCount = 0;
+            let failCount = 0;
+            const fileResults = [];
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                const file = selectedFiles[i];
+                updateStatus('processing',
+                    `正在处理文件 ${i + 1}/${selectedFiles.length}`,
+                    `上传 "${file.name}"...`
+                );
+                updateProgress(Math.round((i / selectedFiles.length) * 50));
+
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('mode', selectedMode);
+
+                try {
+                    const res = await fetch('/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+
+                    if (res.ok && data.task_id) {
+                        allTaskIds.push({ taskId: data.task_id, fileName: file.name });
+                        fileResults.push({ name: file.name, status: 'success' });
+                        successCount++;
+                    } else {
+                        fileResults.push({
+                            name: file.name,
+                            status: 'failed',
+                            error: data.error || '上传失败'
+                        });
+                        failCount++;
+                    }
+                } catch (err) {
+                    fileResults.push({
+                        name: file.name,
+                        status: 'failed',
+                        error: err.message
+                    });
+                    failCount++;
+                }
+            }
+
+            updateProgress(50);
+
+            // 显示上传结果
+            renderFileResults(fileResults);
+
+            if (allTaskIds.length > 0) {
+                updateStatus('processing',
+                    `文件上传完成 (成功: ${successCount}, 失败: ${failCount})`,
+                    '正在等待知识图谱构建...'
+                );
+                // 轮询最后一个任务的状态（后续可改为轮询所有任务）
+                startPolling(allTaskIds, fileResults);
+            } else {
+                showStatus('error',
+                    '所有文件上传失败',
+                    '请检查文件格式和网络连接'
+                );
+                resetButton();
+            }
+        });
+
+        function renderFileResults(fileResults) {
+            const html = fileResults.map((result, index) => {
+                const statusClass = result.status;
+                const icon = result.status === 'success'
+                    ? '<i class="fas fa-check-circle" style="color:#4caf50;"></i>'
+                    : '<i class="fas fa-times-circle" style="color:#f44336;"></i>';
+                const errorText = result.error ? ` - ${result.error}` : '';
+                return `
+                    <div class="detail-item ${statusClass}">
+                        ${icon}
+                        <span>${result.name}${errorText}</span>
+                    </div>
+                `;
+            }).join('');
+            statusDetailsList.innerHTML = html;
+        }
+
+        // ========== 状态轮询 ==========
+
+        function startPolling(allTaskIds, fileResults) {
+            if (pollingInterval) clearInterval(pollingInterval);
+
+            let pollCount = 0;
+            const maxPolls = 150; // 最多轮询 5 分钟 (150 * 2秒)
+
+            pollingInterval = setInterval(async () => {
+                pollCount++;
+
+                if (pollCount > maxPolls) {
+                    clearInterval(pollingInterval);
+                    showStatus('error', '处理超时', '知识图谱构建时间过长，请稍后查看结果');
+                    resetButton();
+                    return;
+                }
+
+                // 轮询最后一个任务的状态
+                const lastTask = allTaskIds[allTaskIds.length - 1];
+                if (!lastTask) {
+                    clearInterval(pollingInterval);
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`/api/task/${lastTask.taskId}`);
+                    const data = await res.json();
+
+                    if (data.status === 'done') {
+                        clearInterval(pollingInterval);
+                        updateProgress(100);
+                        showStatus('success',
+                            '🎉 知识图谱构建完成！',
+                            `成功处理 ${allTaskIds.length} 个文件`
+                        );
+                        renderFileResults(fileResults.map(r => ({...r, status: r.status === 'success' ? 'success' : 'failed'})));
+                        resetButton();
+                    } else if (data.status === 'error') {
+                        clearInterval(pollingInterval);
+                        showStatus('error', '处理失败', data.message);
+                        resetButton();
+                    } else if (data.status === 'processing') {
+                        updateStatus('processing',
+                            '正在构建知识图谱...',
+                            data.message || '正在提取实体和关系...'
+                        );
+                        // 模拟进度 50%-95%
+                        const progress = 50 + Math.min(pollCount * 2, 45);
+                        updateProgress(progress);
+                    }
+                } catch (err) {
+                    console.error('轮询错误:', err);
+                }
+            }, 2000);
+        }
+
+        function showStatus(type, message, detail) {
+            statusBox.className = 'status-box active ' + type;
+
+            let icon = '';
+            if (type === 'processing') {
+                icon = '<i class="fas fa-spinner fa-spin fa-2x" style="color:#2196f3;"></i>';
+            } else if (type === 'success') {
+                icon = '<i class="fas fa-check-circle fa-2x" style="color:#4caf50;"></i>';
+            } else if (type === 'error') {
+                icon = '<i class="fas fa-exclamation-circle fa-2x" style="color:#f44336;"></i>';
+            }
+
+            statusIcon.innerHTML = icon;
+            statusMessage.textContent = message;
+            statusDetail.textContent = detail;
+
+            if (type !== 'processing') {
+                progressBar.style.display = 'none';
+            } else {
+                progressBar.style.display = 'block';
+            }
+        }
+
+        function updateStatus(type, message, detail) {
+            showStatus(type, message, detail);
+        }
+
+        function updateProgress(percent) {
+            progressBar.style.display = 'block';
+            progressFill.style.width = percent + '%';
+        }
+
+        function resetButton() {
+            uploadBtn.disabled = selectedFiles.length === 0;
+            uploadBtn.classList.remove('processing');
+            updateUploadButton();
+        }
+
+        // ========== 初始化 ==========
+
+        // 页面加载时初始化按钮状态
+        updateUploadButton();
+    </script>
+</body>
+</html>

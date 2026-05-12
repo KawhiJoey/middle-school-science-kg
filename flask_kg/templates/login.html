@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>登录 - 中学生知识图谱系统</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            --card-radius: 20px;
+            --btn-radius: 25px;
+            --input-radius: 25px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 背景装饰光斑 */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+        .bg-orb.orb-1 {
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.3);
+            top: -100px;
+            left: -80px;
+            animation-delay: 0s;
+        }
+        .bg-orb.orb-2 {
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 255, 255, 0.2);
+            bottom: -80px;
+            right: -60px;
+            animation-delay: -5s;
+        }
+        .bg-orb.orb-3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 215, 0, 0.15);
+            top: 50%;
+            left: 60%;
+            animation-delay: -8s;
+            filter: blur(100px);
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.08); }
+            50% { transform: translate(-20px, 20px) scale(0.94); }
+            75% { transform: translate(-35px, -15px) scale(1.05); }
+        }
+
+        .auth-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            padding: 40px 36px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-icon-wrap {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.35);
+            animation: pulseIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseIcon {
+            0%, 100% { box-shadow: 0 8px 30px rgba(102, 126, 234, 0.35); }
+            50% { box-shadow: 0 8px 45px rgba(118, 75, 162, 0.5); }
+        }
+
+        .auth-icon-wrap i {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 6px;
+            font-size: 1.6rem;
+            letter-spacing: 0.5px;
+        }
+        .auth-card .subtitle {
+            text-align: center;
+            color: #8892a4;
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .form-group label i {
+            color: #667eea;
+            font-size: 0.85rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        .form-group input {
+            width: 100%;
+            border: 2px solid #e8ecf1;
+            border-radius: var(--input-radius);
+            padding: 13px 18px 13px 42px;
+            font-size: 1rem;
+            transition: all var(--transition-speed);
+            background: #fafbfc;
+            color: #2d3748;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: #fff;
+        }
+
+        .form-group .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            z-index: 5;
+            color: #c0c7d0;
+            font-size: 0.95rem;
+            transition: color var(--transition-speed);
+            pointer-events: none;
+        }
+        .form-group input:focus ~ .input-icon {
+            color: #667eea;
+        }
+
+        .btn-auth {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: var(--btn-radius);
+            padding: 13px 20px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(102, 126, 234, 0.45);
+        }
+        .btn-auth:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        .btn-auth::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 50%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.12);
+            transform: rotate(25deg);
+            transition: left 0.6s;
+        }
+        .btn-auth:hover::after {
+            left: 120%;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #8892a4;
+            font-size: 0.9rem;
+        }
+        .auth-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-speed);
+            position: relative;
+        }
+        .auth-footer a:hover {
+            color: #764ba2;
+        }
+        .auth-footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #764ba2;
+            transition: width var(--transition-speed);
+            border-radius: 1px;
+        }
+        .auth-footer a:hover::after {
+            width: 100%;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .back-home a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all var(--transition-speed);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-home a:hover {
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 500px) {
+            .auth-card {
+                padding: 28px 20px 24px;
+            }
+            .auth-wrapper {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-icon-wrap">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2>欢迎回来</h2>
+            <p class="subtitle">登录您的知识图谱账户</p>
+
+            <form method="POST" action="">
+    {{ login_user_form.hidden_tag() }}
+
+    <div class="form-group">
+        <label for="email">
+            <i class="fas fa-envelope"></i> 邮箱地址
+        </label>
+        {{ login_user_form.email(class="form-control", id="email", placeholder="请输入邮箱地址") }}
+        <span class="input-icon"><i class="fas fa-envelope"></i></span>
+        {% if login_user_form.email.errors %}
+            <div class="text-danger small mt-1">
+                {% for error in login_user_form.email.errors %}
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="password">
+            <i class="fas fa-key"></i> 密码
+        </label>
+        {{ login_user_form.password(class="form-control", id="password", placeholder="请输入密码") }}
+        <span class="input-icon"><i class="fas fa-key"></i></span>
+        {% if login_user_form.password.errors %}
+            <div class="text-danger small mt-1">
+                {% for error in login_user_form.password.errors %}
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <button class="btn-auth" type="submit">
+        <i class="fas fa-sign-in-alt me-2"></i> 登 录
+    </button>
+</form>
+
+            <div class="auth-footer">
+                还没有账号？<a href="/register">立即注册 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="back-home">
+            <a href="/"><i class="fas fa-arrow-left"></i> 返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        // 输入框图标颜色动态变化
+        document.querySelectorAll('.form-group input').forEach(input => {
+            input.addEventListener('focus', function() {
+                const icon = this.parentElement.querySelector('.input-icon');
+                if (icon) icon.style.color = '#667eea';
+            });
+            input.addEventListener('blur', function() {
+                const icon = this.parentElement.querySelector('.input-icon');
+                if (icon) icon.style.color = '#c0c7d0';
+            });
+        });
+    </script>
+</body>
+</html>

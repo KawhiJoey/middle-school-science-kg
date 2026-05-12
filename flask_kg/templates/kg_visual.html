@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>知识图谱可视化</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* 图表容器 */
+        .graph-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .graph-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .graph-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .controls button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .controls button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .controls button.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .query-panel {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 15px;
+            border-radius: 25px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .query-panel input {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            outline: none;
+            width: 150px;
+        }
+
+        .query-panel select {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            outline: none;
+            background: white;
+        }
+
+        .query-panel button {
+            background: white;
+            color: #667eea;
+            padding: 6px 15px;
+        }
+
+        .stats-info {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        #chart {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        .user-info {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .tooltip-info {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="graph-container">
+            <div class="graph-header">
+                <h3>
+                    <i class="fas fa-project-diagram"></i> 知识图谱可视化
+                </h3>
+                <div class="controls">
+                    <button class="active" data-type="sample">
+                        <i class="fas fa-random"></i> 样本视图
+                    </button>
+                    <!-- 修改：改为限制数量视图 -->
+                    <button data-type="limited" data-limit="200">
+                        <i class="fas fa-globe"></i> 节点视图
+                    </button>
+                </div>
+                <!-- 修改：搜索面板增加提示 -->
+                <div class="query-panel">
+                    <input type="text" id="entityInput" placeholder="输入中文或英文概念..." style="width: 200px;">
+                    <button id="searchEntityBtn">
+                        <i class="fas fa-search"></i> 搜索
+                    </button>
+                    <span style="color: rgba(255,255,255,0.7); font-size: 0.75rem; margin-left: 5px;">
+                        <i class="fas fa-language"></i> 支持中文自动翻译
+                    </span>
+                </div>
+                <!-- 新增：节点数量选择器 -->
+                <div class="stats-info" id="statsInfo">
+                    <i class="fas fa-chart-line"></i> 节点: 0 | 边: 0
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user"></i> {{ username }}
+                    <a href="/kg" class="text-white ms-3" style="text-decoration: none;">
+                        <i class="fas fa-comment"></i> 对话
+                    </a>
+                    <a href="/logout" class="text-white ms-2" style="text-decoration: none;">
+                        <i class="fas fa-sign-out-alt"></i> 退出
+                    </a>
+                </div>
+            </div>
+
+            <!-- 新增：节点数量控制条 -->
+            <div style="background: rgba(255,255,255,0.1); padding: 8px 20px; display: flex; align-items: center; gap: 15px; color: white; font-size: 0.85rem;">
+                <span><i class="fas fa-sliders-h"></i> 显示节点数：</span>
+                <input type="range" id="nodeLimitSlider" min="10" max="500" value="100" step="10"
+                       style="flex: 1; max-width: 300px;">
+                <span id="nodeLimitValue">100</span>
+                <button id="applyLimitBtn" style="background: white; color: #667eea; border: none; padding: 4px 15px; border-radius: 15px; font-size: 0.8rem;">
+                    <i class="fas fa-sync-alt"></i> 刷新
+                </button>
+                <span style="margin-left: auto;" id="totalNodesInfo">
+                    <i class="fas fa-database"></i> 总节点: <span id="totalNodeCount">-</span>
+                </span>
+            </div>
+
+            <div id="chart"></div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading">
+        <i class="fas fa-spinner fa-spin"></i> 加载中...
+        <span id="loadingMessage"></span>
+    </div>
+    <div class="tooltip-info" id="tooltipInfo">
+        💡 提示：点击节点可查看详情，拖拽可旋转图谱
+    </div>
+
+    <script>
+        let chart = null;
+        let currentData = null;
+        let currentQueryType = 'sample';
+        let currentLimit = 100;
+        let totalNodes = 0;
+
+        // 初始化图表
+        function initChart() {
+            const dom = document.getElementById('chart');
+            chart = echarts.init(dom);
+
+            const option = {
+                title: {
+                    text: '知识图谱',
+                    left: 'center',
+                    top: 10,
+                    textStyle: { fontSize: 14, color: '#666' }
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function(params) {
+                        if (params.dataType === 'node') {
+                            return `<strong>${params.name}</strong><br/>ID: ${params.data.id}<br/>类型: ${params.data.category}`;
+                        } else if (params.dataType === 'edge') {
+                            return `关系: ${params.data.label}`;
+                        }
+                        return params.name;
+                    }
+                },
+                series: [{
+                    type: 'graph',
+                    layout: 'force',
+                    force: {
+                        repulsion: 500,
+                        edgeLength: 150,
+                        gravity: 0.1,
+                        friction: 0.1,
+                        layoutAnimation: true
+                    },
+                    roam: true,
+                    draggable: true,
+                    focusNodeAdjacency: true,
+                    edgeSymbol: ['none', 'arrow'],
+                    edgeSymbolSize: [0, 8],
+                    label: {
+                        show: true,
+                        position: 'right',
+                        fontSize: 11,
+                        offset: [5, 0],
+                        formatter: '{b}'
+                    },
+                    lineStyle: {
+                        color: '#aaa',
+                        curveness: 0.3,
+                        width: 1.5,
+                        opacity: 0.7
+                    },
+                    edgeLabel: {
+                        show: true,
+                        formatter: function(params) {
+                            return params.data.label;
+                        },
+                        fontSize: 10,
+                        offset: [0, 0]
+                    },
+                    categories: [],
+                    data: [],
+                    links: [],
+                    emphasis: {
+                        scale: true,
+                        label: {
+                            show: true,
+                            fontWeight: 'bold'
+                        }
+                    }
+                }]
+            };
+            chart.setOption(option);
+
+            chart.on('click', { seriesIndex: 0, dataType: 'node' }, function(params) {
+                if (params.data) {
+                    alert(`实体: ${params.name}\nID: ${params.data.id}\n类型: ${params.data.category || 'concept'}`);
+                }
+            });
+
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        // 加载图谱数据
+        async function loadGraph(queryType, entity = '', relation = '') {
+            showLoading(true, '正在加载图谱数据...');
+
+            try {
+                let url = '/api/graph/query';
+                let body = {
+                    type: queryType,
+                    limit: currentLimit
+                };
+
+                if (queryType === 'entity' && entity) {
+                    body.entity = entity;
+                    document.getElementById('loadingMessage').textContent = '正在搜索并翻译...';
+                } else if (queryType === 'relation' && relation) {
+                    body.relation = relation;
+                } else if (queryType === 'limited') {
+                    body.limit = currentLimit;
+                }
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    updateChart(result.data);
+                    updateStats(result.stats);
+                    currentData = result.data;
+                } else {
+                    console.error('加载失败:', result.error);
+                    alert('加载失败: ' + (result.error || '未知错误'));
+                }
+            } catch (error) {
+                console.error('请求失败:', error);
+                alert('请求失败: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // 更新图表
+        function updateChart(data) {
+            if (!chart) return;
+
+            console.log('收到数据:', data);
+
+            const nodes = data.nodes || [];
+            const edges = data.edges || [];
+            const categories = data.categories || [{ name: 'concept' }];
+
+            console.log(`节点数: ${nodes.length}, 边数: ${edges.length}`);
+
+            if (nodes.length === 0) {
+                chart.setOption({
+                    title: {
+                        text: '暂无数据，请尝试其他查询或调整节点数量',
+                        left: 'center',
+                        top: 'center',
+                        textStyle: { fontSize: 14, color: '#999' }
+                    },
+                    series: [{ data: [], links: [] }]
+                });
+                return;
+            }
+
+            const colors = ['#5470c6', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc'];
+            nodes.forEach((node, index) => {
+                node.itemStyle = {
+                    color: colors[node.category % colors.length]
+                };
+                if (!node.name && node.id) {
+                    node.name = node.id;
+                }
+            });
+
+            const option = {
+                title: {
+                    text: `知识图谱 (${nodes.length}个节点, ${edges.length}条边)`,
+                    left: 'center',
+                    top: 5,
+                    textStyle: { fontSize: 12, color: '#666' }
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function(params) {
+                        if (params.dataType === 'node') {
+                            return `<strong>${params.name}</strong><br/>ID: ${params.data.id}`;
+                        } else if (params.dataType === 'edge') {
+                            return `关系: ${params.data.label}`;
+                        }
+                        return params.name;
+                    }
+                },
+                series: [{
+                    type: 'graph',
+                    layout: 'force',
+                    force: {
+                        repulsion: nodes.length > 200 ? 300 : 500,
+                        edgeLength: nodes.length > 200 ? 100 : 150,
+                        gravity: 0.1,
+                        friction: 0.2,
+                        layoutAnimation: true
+                    },
+                    roam: true,
+                    draggable: true,
+                    focusNodeAdjacency: true,
+                    edgeSymbol: ['none', 'arrow'],
+                    edgeSymbolSize: [0, 8],
+                    categories: categories,
+                    data: nodes,
+                    links: edges,
+                    label: {
+                        show: nodes.length <= 150,  // 节点太多时不显示标签，避免重叠
+                        position: 'right',
+                        fontSize: 10,
+                        offset: [5, 0],
+                        formatter: '{b}'
+                    },
+                    lineStyle: {
+                        color: '#aaa',
+                        curveness: 0.3,
+                        width: 1.5,
+                        opacity: 0.7
+                    },
+                    edgeLabel: {
+                        show: edges.length <= 100,  // 边太多时不显示标签
+                        formatter: function(params) {
+                            return params.data.label;
+                        },
+                        fontSize: 9
+                    },
+                    emphasis: {
+                        scale: true,
+                        label: {
+                            show: true,
+                            fontWeight: 'bold'
+                        }
+                    }
+                }]
+            };
+
+            chart.setOption(option, true);
+
+            setTimeout(() => {
+                chart.resize();
+            }, 100);
+        }
+
+        // 更新统计信息
+        function updateStats(stats) {
+            const statsInfo = document.getElementById('statsInfo');
+            statsInfo.innerHTML = `<i class="fas fa-chart-line"></i> 节点: ${stats.nodes || 0} | 边: ${stats.edges || 0}`;
+        }
+
+        // 显示/隐藏加载动画
+        function showLoading(show, message = '加载中...') {
+            const loadingEl = document.getElementById('loading');
+            const msgEl = document.getElementById('loadingMessage');
+            if (msgEl) msgEl.textContent = message;
+            loadingEl.style.display = show ? 'flex' : 'none';
+        }
+
+        // 获取节点总数
+        async function loadTotalCount() {
+            try {
+                const response = await fetch('/api/graph/total_count');
+                const result = await response.json();
+                if (result.success) {
+                    totalNodes = result.total;
+                    document.getElementById('totalNodeCount').textContent = totalNodes;
+                    document.getElementById('nodeLimitSlider').max = Math.min(500, totalNodes);
+                }
+            } catch (error) {
+                console.error('获取总数失败:', error);
+            }
+        }
+
+        // 按钮切换样式
+        function setupButtonEvents() {
+            const buttons = document.querySelectorAll('.controls button');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const queryType = btn.dataset.type;
+                    currentQueryType = queryType;
+
+                    // 如果是limited类型，使用当前limit
+                    if (queryType === 'limited') {
+                        loadGraph('limited');
+                    } else {
+                        loadGraph(queryType);
+                    }
+                });
+            });
+
+            // 搜索实体
+            document.getElementById('searchEntityBtn').addEventListener('click', () => {
+                const entity = document.getElementById('entityInput').value.trim();
+                if (entity) {
+                    // 移除其他按钮的active状态
+                    document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+                    loadGraph('entity', entity);
+                } else {
+                    alert('请输入概念名称（支持中文自动翻译为英文）');
+                }
+            });
+
+            // 按回车搜索
+            document.getElementById('entityInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    document.getElementById('searchEntityBtn').click();
+                }
+            });
+
+            // 节点数量滑块
+            const slider = document.getElementById('nodeLimitSlider');
+            const valueSpan = document.getElementById('nodeLimitValue');
+
+            slider.addEventListener('input', () => {
+                valueSpan.textContent = slider.value;
+            });
+
+            document.getElementById('applyLimitBtn').addEventListener('click', () => {
+                currentLimit = parseInt(slider.value);
+                // 切换到limited模式
+                document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+                document.querySelector('[data-type="limited"]').classList.add('active');
+                currentQueryType = 'limited';
+                loadGraph('limited');
+            });
+        }
+
+        // 页面加载完成
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            setupButtonEvents();
+            loadTotalCount();
+            loadGraph('sample');
+
+            setTimeout(() => {
+                const tip = document.getElementById('tooltipInfo');
+                if (tip) tip.style.opacity = '0.5';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

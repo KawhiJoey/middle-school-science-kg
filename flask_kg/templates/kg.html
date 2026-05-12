@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>知识图谱 - 智能问答</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX 数学公式渲染 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            height: calc(100vh - 100px);
+            gap: 15px;
+        }
+
+        /* ========== 侧边栏 ========== */
+        .sidebar {
+            width: 280px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            width: 0;
+            min-width: 0;
+            padding: 0;
+            opacity: 0;
+            pointer-events: none;
+            margin: 0;
+        }
+
+        .sidebar-header {
+            padding: 18px 16px 12px;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h5 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+        }
+
+        .new-chat-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 16px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 12px 16px;
+            justify-content: center;
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .conversation-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 12px;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+        }
+
+        .conversation-item:hover {
+            background: #f0f4ff;
+        }
+
+        .conversation-item.active {
+            background: linear-gradient(135deg, rgba(102,126,234,0.12) 0%, rgba(118,75,162,0.12) 100%);
+            border-left: 3px solid #667eea;
+            font-weight: 600;
+        }
+
+        .conversation-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .conversation-title {
+            font-size: 0.9rem;
+            color: #2d3748;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+        }
+
+        .conversation-time {
+            font-size: 0.7rem;
+            color: #a0aec0;
+            margin-top: 2px;
+        }
+
+        .conversation-actions {
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .conversation-item:hover .conversation-actions {
+            opacity: 1;
+        }
+
+        .conversation-actions button {
+            background: none;
+            border: none;
+            color: #718096;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .conversation-actions button:hover {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .conversation-actions .delete-btn:hover {
+            color: #e53e3e;
+        }
+
+        /* ========== 聊天容器 ========== */
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        .user-info {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user { justify-content: flex-end; }
+        .message.ai { justify-content: flex-start; }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.ai .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #dee2e6;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar { background: #667eea; order: 2; }
+        .message.ai .message-avatar { background: #28a745; }
+
+        .typing-indicator {
+            display: none;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 18px;
+            width: fit-content;
+            margin-bottom: 20px;
+            margin-left: 60px;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #999;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input {
+            flex: 1;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 0 25px;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .clear-btn {
+            background: #6c757d;
+            border: none;
+            border-radius: 25px;
+            padding: 0 20px;
+            color: white;
+        }
+
+        .kg-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #ffc107;
+            color: #333;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 10px;
+        }
+
+        /* 代码块样式等保持不变 */
+        .message-content pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .message-content code {
+            background: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .messages-area::-webkit-scrollbar { width: 6px; }
+        .messages-area::-webkit-scrollbar-track { background: #f1f1f1; }
+        .messages-area::-webkit-scrollbar-thumb { background: #888; border-radius: 3px; }
+        .messages-area::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                height: auto;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 250px;
+            }
+            .chat-container {
+                height: calc(100vh - 300px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- 左侧历史对话栏 -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h5><i class="fas fa-history me-2"></i>对话历史</h5>
+            </div>
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i> 新对话
+            </button>
+            <div class="conversation-list" id="conversationList">
+                <!-- 动态生成历史项 -->
+            </div>
+        </div>
+
+        <!-- 右侧聊天区域 -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle" title="切换历史栏">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h3>
+                        <i class="fas fa-robot"></i> 智能知识问答助手
+                        <span class="kg-badge" id="kgStatusBadge">
+                            <i class="fas fa-database"></i> 图谱待接入
+                        </span>
+                    </h3>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="user-info">
+                        <i class="fas fa-user"></i> {{ username }}
+                        <a href="/logout" class="text-white ms-3" style="text-decoration: none;">
+                            <i class="fas fa-sign-out-alt"></i> 退出
+                        </a>
+                    </div>
+                    <div class="controls" style="display: flex; gap: 10px;">
+                        <a href="/kg/visual" class="btn btn-sm" style="background: rgba(255,255,255,0.2); color: white; text-decoration: none; padding: 5px 12px; border-radius: 20px;">
+                            <i class="fas fa-project-diagram"></i> 图谱视图
+                        </a>
+                        <a href="/upload" class="btn btn-sm" style="background: rgba(255,255,255,0.2); color: white; text-decoration: none; padding: 5px 12px; border-radius: 20px;">
+                            <i class="fas fa-upload"></i> 上传文档
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="messages-area" id="messagesArea">
+                <div class="message ai">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">
+                        你好！我是智能知识问答助手 👋<br><br>
+                        我可以基于知识图谱回答你的问题。试试问我：<br>
+                        • "Density" 或 "密度"<br>
+                        • "什么是牛顿第二定律"<br>
+                        • "Force 是什么"
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="input-area">
+                <div class="input-group">
+                    <input type="text" id="messageInput" class="message-input"
+                           placeholder="输入你的问题..." autocomplete="off">
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i> 发送
+                    </button>
+                    <button class="clear-btn" id="clearBtn">
+                        <i class="fas fa-trash-alt"></i> 清空
+                    </button>
+                </div>
+                <div class="mt-2 text-muted small text-center">
+                    <i class="fas fa-info-circle"></i> 按 Enter 发送消息
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ---------- 全局变量 ----------
+    const messagesArea = document.getElementById('messagesArea');
+    const messageInput = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const kgStatusBadge = document.getElementById('kgStatusBadge');
+    const conversationList = document.getElementById('conversationList');
+    const newChatBtn = document.getElementById('newChatBtn');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    let currentConversationId = null;   // 当前活跃的对话ID
+    let conversationHistory = [];        // 当前对话的消息历史
+
+    // ---------- 侧边栏折叠/展开 ----------
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+    });
+
+    // ---------- 对话历史 API 模拟（请替换为您的后端API） ----------
+    // 注意：以下函数需后端实现对应接口，目前使用 localStorage 演示基本交互。
+    // 实际部署时，请将 fetch 地址改为您的后端路由。
+
+    async function apiGetConversations() {
+        const res = await fetch('/api/conversations');
+        return await res.json();
+    }
+
+    async function apiCreateConversation(title = '新对话') {
+        const res = await fetch('/api/conversations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title })
+        });
+        return await res.json();
+    }
+
+    async function apiGetMessages(conversationId) {
+        const res = await fetch(`/api/conversations/${conversationId}/messages`);
+        return await res.json();
+    }
+
+    async function apiSaveMessage(conversationId, message) {
+        await fetch(`/api/conversations/${conversationId}/messages`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(message)
+        });
+    }
+
+    async function apiDeleteConversation(conversationId) {
+        await fetch(`/api/conversations/${conversationId}`, { method: 'DELETE' });
+    }
+
+    async function apiRenameConversation(conversationId, newTitle) {
+        await fetch(`/api/conversations/${conversationId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: newTitle })
+        });
+    }
+
+    // ---------- 渲染历史列表 ----------
+    async function renderConversationList() {
+        const convos = await apiGetConversations();
+        conversationList.innerHTML = '';
+        convos.forEach(convo => {
+            const item = document.createElement('div');
+            item.className = `conversation-item ${convo.id === currentConversationId ? 'active' : ''}`;
+            item.innerHTML = `
+                <div class="conversation-info" data-id="${convo.id}">
+                    <div class="conversation-title">${escapeHtml(convo.title)}</div>
+                    <div class="conversation-time">${formatTime(convo.updated_at)}</div>
+                </div>
+                <div class="conversation-actions">
+                    <button class="rename-btn" data-id="${convo.id}" title="重命名"><i class="fas fa-pen"></i></button>
+                    <button class="delete-btn" data-id="${convo.id}" title="删除"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            `;
+            // 点击对话项加载历史
+            item.querySelector('.conversation-info').addEventListener('click', () => loadConversation(convo.id));
+            // 重命名
+            item.querySelector('.rename-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                renameConversation(convo.id);
+            });
+            // 删除
+            item.querySelector('.delete-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteConversation(convo.id);
+            });
+            conversationList.appendChild(item);
+        });
+    }
+
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, function(m) {
+            return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;' }[m];
+        });
+    }
+
+    function formatTime(isoString) {
+        if (!isoString) return '';
+        const date = new Date(isoString);
+        const now = new Date();
+        const diff = now - date;
+        if (diff < 60000) return '刚刚';
+        if (diff < 3600000) return Math.floor(diff/60000) + '分钟前';
+        if (diff < 86400000) return Math.floor(diff/3600000) + '小时前';
+        return date.toLocaleDateString();
+    }
+
+    // ---------- 对话操作 ----------
+    async function loadConversation(conversationId) {
+        if (currentConversationId === conversationId) return;
+        currentConversationId = conversationId;
+        const messages = await apiGetMessages(conversationId);
+        // 清空聊天区并渲染历史消息（注意第三个参数 skipSave = true）
+        messagesArea.innerHTML = '';
+        messages.forEach(msg => {
+            addMessage(msg.content, msg.role === 'user', true);   // ← 关键：skipSave = true
+        });
+        conversationHistory = messages;  // 直接赋值，不再重复 push
+        renderConversationList();
+        scrollToBottom();
+    }
+
+    async function newConversation() {
+        const convo = await apiCreateConversation('新对话');
+        currentConversationId = convo.id;
+        messagesArea.innerHTML = `
+            <div class="message ai">
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-content">
+                    你好！我是智能知识问答助手 👋<br><br>
+                    开始新的对话吧！
+                </div>
+            </div>
+        `;
+        conversationHistory = [];
+        renderConversationList();
+    }
+
+    async function deleteConversation(conversationId) {
+        if (!confirm('确定要删除这个对话吗？')) return;
+        await apiDeleteConversation(conversationId);
+        if (currentConversationId === conversationId) {
+            // 如果删除的是当前对话，则自动切换到最新对话或新建
+            const convos = await apiGetConversations();
+            if (convos.length > 0) {
+                loadConversation(convos[0].id);
+            } else {
+                newConversation();
+            }
+        }
+        renderConversationList();
+    }
+
+    async function renameConversation(conversationId) {
+        const newTitle = prompt('请输入新标题：');
+        if (newTitle && newTitle.trim()) {
+            await apiRenameConversation(conversationId, newTitle.trim());
+            renderConversationList();
+        }
+    }
+
+    // ---------- 聊天功能（修改版，支持关联对话ID） ----------
+    function addMessage(content, isUser, skipSave = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+
+        const avatar = document.createElement('div');
+        avatar.className = 'message-avatar';
+        avatar.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+
+        const messageContent = document.createElement('div');
+        messageContent.className = 'message-content';
+
+        let formattedContent = content;
+        if (!isUser) {
+            formattedContent = formatAIContent(content);
+        }
+        messageContent.innerHTML = formattedContent;
+
+        messageDiv.appendChild(avatar);
+        messageDiv.appendChild(messageContent);
+        messagesArea.appendChild(messageDiv);
+        scrollToBottom();
+
+        // 渲染数学公式
+        const renderWithRetry = (retries) => {
+            setTimeout(() => {
+                try {
+                    renderMath(messageContent);
+                } catch(e) {
+                    if (retries > 0) renderWithRetry(retries - 1);
+                }
+            }, 100);
+        };
+        renderWithRetry(3);
+
+        // 只有在不是加载历史的情况下才保存
+        if (!skipSave) {
+            const msgObj = {
+                role: isUser ? 'user' : 'assistant',
+                content: content,
+                timestamp: new Date().toISOString()
+            };
+            conversationHistory.push(msgObj);
+            if (currentConversationId) {
+                apiSaveMessage(currentConversationId, msgObj);
+            }
+        }
+}
+
+    function scrollToBottom() {
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
+
+    function showTyping() { typingIndicator.style.display = 'block'; scrollToBottom(); }
+    function hideTyping() { typingIndicator.style.display = 'none'; }
+
+    async function sendMessage() {
+        const message = messageInput.value.trim();
+        if (!message) return;
+        messageInput.value = '';
+
+        addMessage(message, true);
+        showTyping();
+
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: message,
+                    conversation_id: currentConversationId  // 可选：后端存储关联
+                })
+            });
+
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            const data = await response.json();
+            if (data.error) throw new Error(data.error);
+
+            // 更新图谱状态
+            if (data.kg_used) {
+                kgStatusBadge.innerHTML = '<i class="fas fa-database"></i> 图谱已使用';
+                kgStatusBadge.style.background = '#17a2b8';
+                kgStatusBadge.style.color = 'white';
+            } else {
+                kgStatusBadge.innerHTML = '<i class="fas fa-database"></i> 图谱待接入';
+                kgStatusBadge.style.background = '#ffc107';
+                kgStatusBadge.style.color = '#333';
+            }
+
+            addMessage(data.response, false);
+        } catch (error) {
+            console.error('发送消息失败:', error);
+            addMessage('抱歉，网络连接出现问题。\n\n' + error.message, false);
+        } finally {
+            hideTyping();
+        }
+    }
+
+    function clearChat() {
+        messagesArea.innerHTML = `
+            <div class="message ai">
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-content">
+                    对话已清空！有什么我可以帮你的吗？ 😊
+                </div>
+            </div>
+        `;
+        conversationHistory = [];
+    }
+
+    // 保留原有的公式处理函数 (formatLatexFormulas, renderMath, formatAIContent)
+    function formatLatexFormulas(content) {
+        let formatted = content.replace(/\\\[/g, '$$').replace(/\\\]/g, '$$');
+        formatted = formatted.replace(/\\\(/g, '$').replace(/\\\)/g, '$');
+        formatted = formatted.replace(/\\([a-zA-Z]+)\$/g, '$$\\$1$');
+        formatted = formatted.replace(/([a-zA-Zα-ωΑ-Ω]+)\$/g, '$$$1$');
+        formatted = formatted.replace(/^\$([^$]+)\$/g, '$$$1$$');
+        formatted = formatted.replace(/([^$])\$([^$]+)\$([^$])/g, '$1$$$2$$$3');
+        return formatted;
+    }
+
+    function renderMath(element) {
+        if (typeof renderMathInElement !== 'undefined') {
+            try {
+                renderMathInElement(element, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError: false,
+                });
+            } catch(e) { console.log('公式渲染失败:', e); }
+        } else {
+            setTimeout(() => renderMath(element), 200);
+        }
+    }
+
+    function formatAIContent(content) {
+        let formatted = formatLatexFormulas(content);
+        formatted = formatted.replace(/\n/g, '<br>');
+        formatted = formatted.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code class="language-$1">$2</code></pre>');
+        formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+        formatted = formatted.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        formatted = formatted.replace(/\*(.+?)\*/g, '<em>$1</em>');
+        return formatted;
+    }
+
+    // 事件监听
+    sendBtn.addEventListener('click', sendMessage);
+    clearBtn.addEventListener('click', clearChat);
+    messageInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+    newChatBtn.addEventListener('click', newConversation);
+
+    // 初始化：检查后端健康并加载对话列表
+    async function init() {
+        // 健康检查
+        try {
+            const res = await fetch('/api/health');
+            if (res.ok) console.log('后端服务正常');
+        } catch(e) { console.warn('后端未响应'); }
+
+        const convos = await apiGetConversations();
+        if (convos.length > 0) {
+            // 加载最近一次对话
+            loadConversation(convos[0].id);
+        } else {
+            // 创建默认对话
+            newConversation();
+        }
+        renderConversationList();
+    }
+
+    init();
+    </script>
+</body>
+</html>
